@@ -199,6 +199,8 @@
         if (o.hidden) tags.push('<span class="tag tag-hidden">Masqué</span>');
         if (o.featured) tags.push('<span class="tag tag-feat">Vedette</span>');
         if (o.promoCentimes > 0) tags.push('<span class="tag tag-out">Promo ' + fmtPrice(o.promoCentimes) + '</span>');
+        if (o.stockOverride === 'out') tags.push('<span class="tag tag-out">Rupture forcée</span>');
+        if (o.stockOverride === 'in') tags.push('<span class="tag tag-in">Stock forcé</span>');
         return '<tr><td><b>' + esc(o.displayName || p.name) + '</b>' + (p.brand ? '<br><span style="color:var(--muted);font-size:13px">' + esc(p.brand) + '</span>' : '') + '</td>' +
           '<td class="hide-m">' + esc(catName(p.cat)) + '</td>' +
           '<td>' + fmtPrice(p.priceCentimes) + '</td>' +
@@ -228,6 +230,13 @@
     '<div class="msg" id="editMsg"></div>' +
     '<label class="check-row"><input type="checkbox" id="fHidden"' + (o.hidden ? ' checked' : '') + '> Masquer ce produit sur le site</label>' +
     '<label class="check-row"><input type="checkbox" id="fFeatured"' + (o.featured ? ' checked' : '') + '> Mettre en vedette sur la page d\'accueil</label>' +
+    '<div class="field" style="margin-top:12px"><label for="fStock">Stock affiché sur le site</label>' +
+      '<select id="fStock">' +
+        '<option value=""' + (!o.stockOverride ? ' selected' : '') + '>Automatique (stock du programme)</option>' +
+        '<option value="out"' + (o.stockOverride === 'out' ? ' selected' : '') + '>Rupture de stock</option>' +
+        '<option value="in"' + (o.stockOverride === 'in' ? ' selected' : '') + '>En stock</option>' +
+      '</select>' +
+      '<p class="hint">Force l\'affichage sur le site uniquement, sans toucher au stock du programme.</p></div>' +
     '<div class="grid2" style="margin-top:12px">' +
       '<div class="field"><label for="fPromo">Prix promotionnel du site (MAD)</label>' +
         '<input id="fPromo" type="number" min="0" step="0.01" placeholder="Vide = prix du magasin" value="' + (o.promoCentimes > 0 ? (o.promoCentimes / 100) : '') + '">' +
@@ -272,6 +281,7 @@
         hidden: document.getElementById('fHidden').checked,
         featured: document.getElementById('fFeatured').checked,
         promoCentimes: promo || 0,
+        stockOverride: document.getElementById('fStock').value,
         displayName: document.getElementById('fName').value.trim(),
         displayDesc: document.getElementById('fDesc').value.trim(),
         displayImg: newImg !== null ? newImg : (o.displayImg || ''),

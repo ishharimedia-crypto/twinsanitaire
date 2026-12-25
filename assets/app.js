@@ -187,7 +187,8 @@
         return Object.assign({}, p, {
           displayName: o.displayName || p.name,
           featured: !!o.featured,
-          promoCentimes: (o.promoCentimes && o.promoCentimes > 0 && o.promoCentimes < p.priceCentimes) ? o.promoCentimes : 0
+          promoCentimes: (o.promoCentimes && o.promoCentimes > 0 && o.promoCentimes < p.priceCentimes) ? o.promoCentimes : 0,
+          inStock: o.stockOverride === 'out' ? false : (o.stockOverride === 'in' ? true : p.inStock)
         });
       });
       state.loaded = true;
