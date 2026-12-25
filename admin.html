@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord — Twin Sanitaire</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:var(--blue-50)}
+.admin-wrap{max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+.admin-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.admin-top .logo{width:210px;height:49px}
+.admin-top .logo img{width:210px;margin-top:-41px}
+.admin-top h1{font-size:24px}
+.admin-top .spacer{flex:1}
+.card-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-bottom:22px}
+.card-box h2{font-size:19px;margin-bottom:6px}
+.card-box .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.login-box{max-width:430px;margin:7vh auto 0}
+.field{margin-bottom:15px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:7px;color:var(--blue-900)}
+.field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue-600)}
+.msg{padding:13px 16px;border-radius:12px;font-size:14.5px;margin-bottom:16px;display:none}
+.msg.err{display:block;background:#fdecec;color:#9c2b2b;border:1px solid #f3c2c2}
+.msg.ok{display:block;background:#e7f7ee;color:#146c3a;border:1px solid #bfe6cf}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1.5px solid var(--line);background:#fff;color:var(--blue-800);padding:10px 20px;border-radius:999px;font-weight:700;font-size:14.5px}
+.tabs button.active{background:linear-gradient(135deg,var(--blue-600),var(--blue-800));color:#fff;border-color:transparent}
+.admin-search{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.admin-search input{flex:1;min-width:220px;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;font-family:inherit;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;color:var(--muted);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:var(--blue-50)}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.tag-in{background:#e7f7ee;color:#146c3a}.tag-out{background:#fdecec;color:#9c2b2b}
+.tag-feat{background:#f7ecd9;color:#8a6420}.tag-hidden{background:#e8edf2;color:#5b7183}
+.btn-sm{padding:8px 16px;font-size:13.5px}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:flex-start;justify-content:center;padding:26px 16px;overflow-y:auto}
+.modal.open{display:flex}
+.modal .scrim{position:fixed;inset:0;background:rgba(15,42,64,.55)}
+.modal .box{position:relative;background:#fff;border-radius:20px;max-width:640px;width:100%;padding:28px;box-shadow:var(--shadow-lg)}
+.modal .box h2{font-size:20px;margin-bottom:4px}
+.check-row{display:flex;align-items:center;gap:10px;padding:9px 0;font-weight:600;font-size:15px}
+.check-row input{width:18px;height:18px;accent-color:var(--blue-600)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.img-preview{max-width:220px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}table .hide-m{display:none}}
+</style>
+</head>
+<body>
+<div class="admin-wrap" id="adminApp">
+  <div class="loading"><div class="spinner"></div><p>Chargement du tableau de bord…</p></div>
+</div>
+
+<div class="modal" id="editModal">
+  <div class="scrim" id="editScrim"></div>
+  <div class="box" id="editBox"></div>
+</div>
+
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
