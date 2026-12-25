@@ -106,6 +106,8 @@
       });
       // Le magasin ne vend pas de chauffage : jamais affiché, même ici.
       data.categories = data.categories.filter(function (c) { return c.id !== 'heaters' && String(c.name || '').toLowerCase().indexOf('chauff') === -1; });
+      var catNames = data.content.categoryNames || {};
+      data.categories.forEach(function (c) { c._origName = c.name; if (catNames[c.id]) c.name = catNames[c.id]; });
       data.products = data.products.filter(function (p) { return p.cat !== 'heaters'; });
     });
   }
@@ -332,6 +334,14 @@
         esc((c.extraBrands || []).join('\n')) + '</textarea>' +
         '<p class="hint">En plus des marques présentes dans le catalogue.</p></div>' +
     '</div>' +
+    '<div class="field"><label>Noms des catégories sur le site</label>' +
+      '<p class="hint">Changez le nom affiché sur le site pour chaque catégorie du programme. Laissez vide pour garder le nom du programme. Le programme du magasin n\'est pas modifié.</p>' +
+      data.categories.map(function (c) {
+        var cur = ((data.content || {}).categoryNames || {})[c.id] || '';
+        return '<div class="field"><label for="catName-' + esc(c.id) + '">' + esc(c._origName || c.name) + '</label>' +
+          '<input id="catName-' + esc(c.id) + '" type="text" placeholder="' + esc(c._origName || c.name) + '" value="' + esc(cur) + '"></div>';
+      }).join('') +
+    '</div>' +
     '<button class="btn btn-primary" id="saveContent">Enregistrer la page d\'accueil</button></div>';
     document.getElementById('saveContent').addEventListener('click', function () {
       var titleRaw = document.getElementById('cTitle').value.trim();
@@ -341,11 +351,18 @@
           return { id: 'x-' + name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), name: name };
         });
       var brands = document.getElementById('cBrands').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+      var categoryNames = {};
+      data.categories.forEach(function (c) {
+        var el = document.getElementById('catName-' + c.id);
+        var v = el ? el.value.trim() : '';
+        if (v && v !== (c._origName || c.name)) categoryNames[c.id] = v;
+      });
       var content = {
         bannerTitle: title,
         bannerSubtitle: document.getElementById('cSub').value.trim(),
         extraCategories: cats,
         extraBrands: brands,
+        categoryNames: categoryNames,
         updatedAt: new Date().toISOString(),
         updatedBy: session.email
       };

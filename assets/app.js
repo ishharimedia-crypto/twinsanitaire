@@ -69,7 +69,7 @@
     return id === 'heaters' || normText(id).indexOf('chauff') !== -1 || normText(name).indexOf('chauff') !== -1;
   }
   function groupOfCategory(cat) {
-    var id = normText(cat.id), name = normText(cat.name);
+    var id = normText(cat.id), name = normText(cat._origName || cat.name);
     for (var i = 0; i < CAT_GROUPS.length - 1; i++) {
       var keys = CAT_GROUPS[i].keys;
       for (var j = 0; j < keys.length; j++) {
@@ -165,6 +165,13 @@
         if (c && c.id && !state.categories.some(function (x) { return x.id === c.id; })) state.categories.push(c);
       });
       state.categories = state.categories.filter(function (c) { return !isExcludedCategory(c.id, c.name); });
+      // Noms d'affichage des catégories réglés depuis le tableau de bord :
+      // le site seul change, le programme du magasin n'est pas touché.
+      var catNames = state.content.categoryNames || {};
+      state.categories.forEach(function (c) {
+        c._origName = c.name;
+        if (catNames[c.id]) c.name = catNames[c.id];
+      });
       state.products = state.products.filter(function (p) { return !isExcludedCategory(p.cat, catName(p.cat)); });
       var brandSet = {};
       state.products.forEach(function (p) { if (p.brand) brandSet[p.brand] = true; });
